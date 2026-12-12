@@ -7,10 +7,10 @@ module "virtual_machine_scale_set" {
   version  = "0.11.1"
   for_each = var.virtual_machine_scale_sets
 
-  name                                = each.value.name
+  name                                = local.virtual_machine_scale_sets_names[each.key]
   location                            = var.location
   parent_id                           = data.azurerm_resource_group.this.id
-  tags                                = coalesce(each.value.tags, var.tags)
+  tags                                = local.virtual_machine_scale_sets_tags[each.key]
   enable_telemetry                    = coalesce(each.value.enable_telemetry, var.enable_telemetry)
   role_assignments                    = each.value.role_assignments
   admin_password_version              = each.value.admin_password_version
